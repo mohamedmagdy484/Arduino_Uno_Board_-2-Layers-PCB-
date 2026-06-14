@@ -1,0 +1,29 @@
+Removed Pin From Net: NetName=16U2_TX_LED Pin=D3-1
+Removed Pin From Net: NetName=16U2_RX_LED Pin=D4-1
+Add Pin To Net: Unknown Pin: Pin D3-cathode
+Add Pin To Net: Unknown Pin: Pin D4-cathode
+Added Pin To Net: NetName=BUTTON_RESETn Pin=D6-1
+Add Pin To Net: Unknown Pin: Pin J12-6
+Add Pin To Net: Unknown Pin: Pin J12-7
+Add Pin To Net: Unknown Pin: Pin J12-8
+Add Pin To Net: Unknown Pin: Pin J12-9
+Add Pin To Net: Unknown Pin: Pin J12-10
+Add Pin To Net: Unknown Pin: Pin J12-11
+Add Pin To Net: Unknown Pin: Pin JP2-1
+Add Pin To Net: Unknown Pin: Pin JP2-2
+Add Pin To Net: Unknown Pin: Pin JP2-3
+Add Pin To Net: Unknown Pin: Pin MH1-2
+Add Pin To Net: Unknown Pin: Pin MH2-2
+Add Pin To Net: Unknown Pin: Pin MH3-2
+Added Pin To Net: NetName=NetD2_Anode Pin=R15-1
+Added Net: Name=NetD2_Anode
+Added Pin To Net: NetName=NetD2_cathode Pin=U4-4
+Added Net: Name=NetD2_cathode
+Added Pin To Net: NetName=NetD3_Anode Pin=R2-1
+Added Net: Name=NetD3_Anode
+Added Pin To Net: NetName=NetD4_Anode Pin=R3-1
+Added Net: Name=NetD4_Anode
+Added Pin To Net: NetName=NetD5_1 Pin=D5-1
+Added Pin To Net: NetName=NetD5_1 Pin=R19-1
+Added Pin To Net: NetName=NetD5_1 Pin=R23-1
+Added Net: Name=NetD5_1

@@ -1,0 +1,935 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://D:\Altium\Altium\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">6/14/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2:55:50 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc" class="file"><acronym title="D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc">D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">177</td></tr>
+</table>
+</td>
+</table><a name="ID023PQV1FGMWPGT4XX1KYCJUO3GA0HHAFMFLDCGSKYWPE5254XNB"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXVYHUAZ00GSOPTPR2HVYJ234ZMRZ3Y0C1F0EZEELPWVWVX4SDJSH">Clearance Constraint (Gap=0.05mm) (InComponent('Y2')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNQD2CY2SC2A2J2OTDLLQI0IDZGK3QLF10OG2PUE3BZDPENHS0VVB">Clearance Constraint (Gap=0.05mm) (InComponent('FB2')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVVW22UQSGOOOJLV1HOJB5F5BF0JUSA1DIHWMPEIH2SN3KFECS1L">Clearance Constraint (Gap=0.05mm) (InComponent('FB1')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVZ1JCG0Z34HNJW4ISPD4GVDV2BGRCK0SMJCTIAC23F0KP2ACNC3G">Clearance Constraint (Gap=0.05mm) (InComponent('Y1')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQOOZNSE04YY0JGQZAKIKJVBPSH1J224HVAMUHKKQAF31D1QJ4X3E">Clearance Constraint (Gap=0.05mm) (InComponent('FB3')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4WK55VIRORB4HICQDU1KMOFKKCASKI3V3GA4MBJ0E1ACBWYKWOOH">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTTA5WN1W51VSNUOAYSVIN50P1JIAK4RHQL2IKOM5E1FGICLX3HDC">Clearance Constraint (Gap=0.05mm) (InComponent('D1')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPDR2PM2IYVRNJJMXJ1K2PKVXRFOTZJ3LEXPI0JJ1WG25OU2RDRP">Clearance Constraint (Gap=0.05mm) (InComponent('l1')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDC2B3BVBYVRTHMCXWPVA10JMAYCP5ICSCFQAEGYKATCDASQC10JPM">Short-Circuit Constraint (Allowed=No) (InComponent('U1')),(InComponent('SOCKET_FOR_U_1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQA0H30ZOXXYDOPJDSF1X0KXGSMTU10ZZG0AHHCDT3MZUIPA45YOD">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTSUHXFIMNRI2OYHHFCQWBCJFNHDGZXFA24YTMHMYYR3M1NKVES1L">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2ZCYV5KTVHD5LLSYI4GP10UCLKPCVJVU0P2OYSFTPCB2QUE51NHI">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDL5YX51H5JL2SMSRQ2SEWW5ZEHFN1350V4HAJKEOHVTNCF1FU4JI">Width Constraint (Min=0.4mm) (Max=4mm) (Preferred=0.4mm) (InNet('+*') or InNet('GND'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID35QE2GDI2OYHEXLWS2KSNDUCUCAHTL0SDFDBAB0IV1WTNVVPMKJ">Width Constraint (Min=0.3mm) (Max=0.5mm) (Preferred=0.3mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDR2IVRR3QTZK1MO0AQROEN2OB4GXQ1CKVJCDSZCGJV1O52WU4MYSI">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZEJVO3DYXMJSNBDLACIEPMYMFBSSRK1B34WMDRES4C04YMXN4VMM">Routing Layers(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDCHY3VJQLBYXM3MN2W3CUV54CLQEK0XNKALS2NIDZILADLFQVME">Routing Via (MinHoleWidth=0.3mm) (MaxHoleWidth=0.3mm) (PreferredHoleWidth=0.3mm) (MinWidth=0.6mm) (MaxWidth=0.6mm) (PreferedWidth=0.6mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDRKS1MSTKVIJH0PQETBT50AQUACS4LXM3BJ2IPWWDIDMFC4ZQ1N">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.254mm) (Max=0.254mm) (Prefered=0.254mm)  and Width Constraints (Min=0.381mm) (Max=0.381mm) (Prefered=0.381mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDYMZBKR501FLMQY3XO0HOF4WHLXMGG0PO1C310BZLNYXNTZFUVFD">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID03Y3LXVGLHE4D3OEN5CBTQ2E3S01DKBQZX3PUJAQG1QIZP05VNF">Hole Size Constraint (Min=0.2mm) (Max=10mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDG2SHSDKPTOQRIX14JG2UGIJ0JLZLTCU2MIADQLCDP2E0TL10J0MJ">Pads and Vias to follow the Drill pairs settings</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSRVGU4YV2T2YEJSQCAW2GR5HWNQLG34O1RR3PYKZ5EXVWULNM41K">Hole To Hole Clearance (Gap=0mm) (InComponent('U1')),(inComponent('SOCKET_FOR_U 1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGQCP5SIAPI1XHL0WVTJPLY2NRHXTX3DRSESVNKNMVF522XZAULPK">Hole To Hole Clearance (Gap=0.3mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0XE2WVD3Z0VIEJAUXQAR5CWZ3DRDXGA4ENZDMHJW4ZW022O31SYD">Minimum Solder Mask Sliver (Gap=0.01mm) (InComponent('U2')),(InComponent('j'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXYYVR5YXJO5BNQLRY3OTSPPY1O2RQFRJXHRWZ5PZ401D215VW1QD">Silk To Solder Mask (Clearance=0.1mm) (IsPad),(All)</a></td>
+<td class="column2">139</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3GILFC1PDXXXPW30OTAQDKICIMJKWQRA2HQJKVIC0JHIOFRRVWYP">Silk to Silk (Clearance=0.1mm) (All),(All)</a></td>
+<td class="column2">38</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMZBPH3TBAKWAERBNDVICIHJDPK5MN1VVZLJNGXNCPBZE1QEICRSN">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZTFNRGWJZXDQJTETOHQBEB1DIL2NMU022VTC4JHJKBF14HSFLZKJ">Component Clearance Constraint ( Horizontal Gap = 0mm, Vertical Gap = 0mm ) (Disabled)(InComponent('SOCKET_FOR_U 1')),(InComponent('U1')) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHQT3XZB0UDIEEOHUNF03AYFFBCQLBBTZFNE2YFB54PKMHVMJSPLM">Component Clearance Constraint ( Horizontal Gap = 0mm, Vertical Gap = 0mm ) (Disabled)(InComponent('MH*') or InComponent('FID*')),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKDALMJ1GDLYBH23ZPKZ30A0F4MMVWEV042G3JRILFWXYOT4CGUUC">Component Clearance Constraint ( Horizontal Gap = 0.2mm, Vertical Gap = 0.2mm ) (Disabled)(All),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTGIUF0RB0UP2KSRN5ZNMCLKVHIKZDYZLSTAHDLKG0K0KGZDNNGWE">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">177</td>
+</tr>
+</table><br><a name="IDXYYVR5YXJO5BNQLRY3OTSPPY1O2RQFRJXHRWZ5PZ401D215VW1QD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.1mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18222.712mil|Location2.X=18226.337mil|Location1.Y=19443.816mil|Location2.Y=19447.441mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18222.712mil|Location2.X=18226.337mil|Location1.Y=19443.816mil|Location2.Y=19447.441mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Arc (15.215mm,50.775mm) on Top Overlay And Pad J4-10(18.796mm,50.8mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19280.833mil|Location2.X=19284.458mil|Location1.Y=17711.534mil|Location2.Y=17715.159mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19280.833mil|Location2.X=19284.458mil|Location1.Y=17711.534mil|Location2.Y=17715.159mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Arc (45.584mm,5.8mm) on Top Overlay And Pad FB3-1(45.1mm,5.844mm) on L1 [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17701.692mil|Location2.X=17705.316mil|Location1.Y=18455.629mil|Location2.Y=18459.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17701.692mil|Location2.X=17705.316mil|Location1.Y=18455.629mil|Location2.Y=18459.253mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Arc (5.45mm,24.7mm) on Top Overlay And Pad Z1-1(6.1mm,24.882mm) on L1 [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19948.466mil|Location2.X=19952.09mil|Location1.Y=18357.203mil|Location2.Y=18360.828mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19948.466mil|Location2.X=19952.09mil|Location1.Y=18357.203mil|Location2.Y=18360.828mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Arc (62.83mm,22.06mm) on Top Overlay And Pad C28-2(62.3mm,22.9mm) on L1 [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18455.339mil|Location2.X=18460.526mil|Location1.Y=18533.588mil|Location2.Y=18538.775mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18455.339mil|Location2.X=18460.526mil|Location1.Y=18533.588mil|Location2.Y=18538.775mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C10-1(25.4mm,27.4mm) on L1 And Track (24.6mm,26.5mm)(24.6mm,28.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18446.481mil|Location2.X=18451.668mil|Location1.Y=18533.588mil|Location2.Y=18538.775mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18446.481mil|Location2.X=18451.668mil|Location1.Y=18533.588mil|Location2.Y=18538.775mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C10-2(23.8mm,27.4mm) on L1 And Track (24.6mm,26.5mm)(24.6mm,28.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20004.837mil|Location2.X=20008.461mil|Location1.Y=19315.865mil|Location2.Y=19319.49mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20004.837mil|Location2.X=20008.461mil|Location1.Y=19315.865mil|Location2.Y=19319.49mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C11-1(63.7mm,47.2mm) on L1 And Text "C11" (64.05mm,45.842mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20017.839mil|Location2.X=20023.026mil|Location1.Y=19313.607mil|Location2.Y=19318.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20017.839mil|Location2.X=20023.026mil|Location1.Y=19313.607mil|Location2.Y=19318.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C11-1(63.7mm,47.2mm) on L1 And Track (62.8mm,46.4mm)(64.6mm,46.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19979.578mil|Location2.X=19983.203mil|Location1.Y=19304.054mil|Location2.Y=19307.679mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19979.578mil|Location2.X=19983.203mil|Location1.Y=19304.054mil|Location2.Y=19307.679mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C11-2(63.7mm,45.6mm) on L1 And Text "C11" (64.05mm,45.842mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19962.721mil|Location2.X=19967.909mil|Location1.Y=19304.749mil|Location2.Y=19309.936mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19962.721mil|Location2.X=19967.909mil|Location1.Y=19304.749mil|Location2.Y=19309.936mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C11-2(63.7mm,45.6mm) on L1 And Track (62.8mm,46.4mm)(64.6mm,46.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17907.603mil|Location2.X=17912.79mil|Location1.Y=18159.08mil|Location2.Y=18164.267mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17907.603mil|Location2.X=17912.79mil|Location1.Y=18159.08mil|Location2.Y=18164.267mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C12-1(11.5mm,16.5mm) on L1 And Track (10.6mm,17.3mm)(12.4mm,17.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17962.721mil|Location2.X=17967.908mil|Location1.Y=18167.938mil|Location2.Y=18173.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17962.721mil|Location2.X=17967.908mil|Location1.Y=18167.938mil|Location2.Y=18173.125mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C12-2(11.5mm,18.1mm) on L1 And Track (10.6mm,17.3mm)(12.4mm,17.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17949.719mil|Location2.X=17953.343mil|Location1.Y=18028.791mil|Location2.Y=18032.415mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17949.719mil|Location2.X=17953.343mil|Location1.Y=18028.791mil|Location2.Y=18032.415mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C13-1(11.5mm,14.6mm) on L1 And Text "C13" (11.85mm,12.925mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17962.721mil|Location2.X=17967.908mil|Location1.Y=18030.143mil|Location2.Y=18035.33mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17962.721mil|Location2.X=17967.908mil|Location1.Y=18030.143mil|Location2.Y=18035.33mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C13-1(11.5mm,14.6mm) on L1 And Track (10.6mm,13.8mm)(12.4mm,13.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17926.76mil|Location2.X=17930.385mil|Location1.Y=18010.424mil|Location2.Y=18014.049mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17926.76mil|Location2.X=17930.385mil|Location1.Y=18010.424mil|Location2.Y=18014.049mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C13-2(11.5mm,13mm) on L1 And Text "C13" (11.85mm,12.925mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17907.603mil|Location2.X=17912.79mil|Location1.Y=18021.284mil|Location2.Y=18026.471mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17907.603mil|Location2.X=17912.79mil|Location1.Y=18021.284mil|Location2.Y=18026.471mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C13-2(11.5mm,13mm) on L1 And Track (10.6mm,13.8mm)(12.4mm,13.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19154.448mil|Location2.X=19158.072mil|Location1.Y=17678.074mil|Location2.Y=17681.699mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19154.448mil|Location2.X=19158.072mil|Location1.Y=17678.074mil|Location2.Y=17681.699mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C14-1(43.1mm,5.2mm) on L1 And Text "C14" (41.625mm,4.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19152.19mil|Location2.X=19157.377mil|Location1.Y=17659.572mil|Location2.Y=17664.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19152.19mil|Location2.X=19157.377mil|Location1.Y=17659.572mil|Location2.Y=17664.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C14-1(43.1mm,5.2mm) on L1 And Track (42.3mm,4.3mm)(42.3mm,6.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19140.345mil|Location2.X=19143.97mil|Location1.Y=17701.033mil|Location2.Y=17704.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19140.345mil|Location2.X=19143.97mil|Location1.Y=17701.033mil|Location2.Y=17704.657mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C14-2(41.5mm,5.2mm) on L1 And Text "C14" (41.625mm,4.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19143.332mil|Location2.X=19148.519mil|Location1.Y=17659.572mil|Location2.Y=17664.759mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19143.332mil|Location2.X=19148.519mil|Location1.Y=17659.572mil|Location2.Y=17664.759mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C14-2(41.5mm,5.2mm) on L1 And Track (42.3mm,4.3mm)(42.3mm,6.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18628.534mil|Location2.X=18632.159mil|Location1.Y=17697.095mil|Location2.Y=17700.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18628.534mil|Location2.X=18632.159mil|Location1.Y=17697.095mil|Location2.Y=17700.72mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C15-1(28.9mm,5.1mm) on L1 And Text "C15" (28.625mm,4.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18647.269mil|Location2.X=18652.456mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18647.269mil|Location2.X=18652.456mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C15-1(28.9mm,5.1mm) on L1 And Track (29.7mm,4.2mm)(29.7mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18679.043mil|Location2.X=18682.667mil|Location1.Y=17701.687mil|Location2.Y=17705.312mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18679.043mil|Location2.X=18682.667mil|Location1.Y=17701.687mil|Location2.Y=17705.312mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C15-2(30.5mm,5.1mm) on L1 And Text "C15" (28.625mm,4.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18656.127mil|Location2.X=18661.314mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18656.127mil|Location2.X=18661.314mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C15-2(30.5mm,5.1mm) on L1 And Track (29.7mm,4.2mm)(29.7mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18926.101mil|Location2.X=18929.726mil|Location1.Y=17698.741mil|Location2.Y=17702.366mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18926.101mil|Location2.X=18929.726mil|Location1.Y=17698.741mil|Location2.Y=17702.366mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C16-1(36mm,5.1mm) on L1 And Text "C16" (36.225mm,4.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18926.796mil|Location2.X=18931.983mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18926.796mil|Location2.X=18931.983mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C16-1(36mm,5.1mm) on L1 And Track (36.8mm,4.2mm)(36.8mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18937.912mil|Location2.X=18941.537mil|Location1.Y=17674.137mil|Location2.Y=17677.762mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18937.912mil|Location2.X=18941.537mil|Location1.Y=17674.137mil|Location2.Y=17677.762mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C16-2(37.6mm,5.1mm) on L1 And Text "C16" (36.225mm,4.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18935.655mil|Location2.X=18940.842mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18935.655mil|Location2.X=18940.842mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C16-2(37.6mm,5.1mm) on L1 And Track (36.8mm,4.2mm)(36.8mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17569.513mil|Location2.X=17574.7mil|Location1.Y=19513.903mil|Location2.Y=19519.09mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17569.513mil|Location2.X=17574.7mil|Location1.Y=19513.903mil|Location2.Y=19519.09mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C17-1(2.9mm,52.3mm) on L1 And Track (2.1mm,51.4mm)(2.1mm,53.2mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17560.655mil|Location2.X=17565.841mil|Location1.Y=19513.903mil|Location2.Y=19519.09mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17560.655mil|Location2.X=17565.841mil|Location1.Y=19513.903mil|Location2.Y=19519.09mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C17-2(1.3mm,52.3mm) on L1 And Track (2.1mm,51.4mm)(2.1mm,53.2mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19359.867mil|Location2.X=19365.054mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19359.867mil|Location2.X=19365.054mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C19-1(47mm,7.7mm) on L1 And Track (47.8mm,6.8mm)(47.8mm,8.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19368.725mil|Location2.X=19373.912mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19368.725mil|Location2.X=19373.912mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C19-2(48.6mm,7.7mm) on L1 And Track (47.8mm,6.8mm)(47.8mm,8.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19292.938mil|Location2.X=19298.125mil|Location1.Y=18364.296mil|Location2.Y=18369.483mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19292.938mil|Location2.X=19298.125mil|Location1.Y=18364.296mil|Location2.Y=18369.483mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C20-1(45.3mm,23.1mm) on L1 And Track (46.1mm,22.2mm)(46.1mm,24mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19301.796mil|Location2.X=19306.983mil|Location1.Y=18364.296mil|Location2.Y=18369.483mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19301.796mil|Location2.X=19306.983mil|Location1.Y=18364.296mil|Location2.Y=18369.483mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C20-2(46.9mm,23.1mm) on L1 And Track (46.1mm,22.2mm)(46.1mm,24mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18489.089mil|Location2.X=18492.713mil|Location1.Y=19378.861mil|Location2.Y=19382.486mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18489.089mil|Location2.X=18492.713mil|Location1.Y=19378.861mil|Location2.Y=19382.486mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C21-1(25.8mm,48.4mm) on L1 And Text "C21" (24.384mm,48.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18471.088mil|Location2.X=18476.275mil|Location1.Y=19360.359mil|Location2.Y=19365.546mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18471.088mil|Location2.X=18476.275mil|Location1.Y=19360.359mil|Location2.Y=19365.546mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C21-1(25.8mm,48.4mm) on L1 And Track (25mm,47.5mm)(25mm,49.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18461.534mil|Location2.X=18465.159mil|Location1.Y=19401.824mil|Location2.Y=19405.449mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18461.534mil|Location2.X=18465.159mil|Location1.Y=19401.824mil|Location2.Y=19405.449mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C21-2(24.2mm,48.4mm) on L1 And Text "C21" (24.384mm,48.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18462.229mil|Location2.X=18467.416mil|Location1.Y=19360.359mil|Location2.Y=19365.546mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18462.229mil|Location2.X=18467.416mil|Location1.Y=19360.359mil|Location2.Y=19365.546mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C21-2(24.2mm,48.4mm) on L1 And Track (25mm,47.5mm)(25mm,49.3mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.762mil|Location2.X=19138.387mil|Location1.Y=17814.555mil|Location2.Y=17818.18mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.762mil|Location2.X=19138.387mil|Location1.Y=17814.555mil|Location2.Y=17818.18mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C22-1(41.3mm,8.1mm) on L1 And Text "C22" (41.567mm,7.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19081.324mil|Location2.X=19086.511mil|Location1.Y=17778.666mil|Location2.Y=17783.853mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19081.324mil|Location2.X=19086.511mil|Location1.Y=17778.666mil|Location2.Y=17783.853mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C22-1(41.3mm,8.1mm) on L1 And Track (40.3mm,7.525mm)(40.5mm,7.525mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19081.324mil|Location2.X=19086.511mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19081.324mil|Location2.X=19086.511mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C22-1(41.3mm,8.1mm) on L1 And Track (40.5mm,4.125mm)(40.5mm,7.525mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19135.458mil|Location2.X=19140.645mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19135.458mil|Location2.X=19140.645mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C22-1(41.3mm,8.1mm) on L1 And Track (42.1mm,7.2mm)(42.1mm,9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19165.599mil|Location2.X=19169.224mil|Location1.Y=17788.31mil|Location2.Y=17791.935mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19165.599mil|Location2.X=19169.224mil|Location1.Y=17788.31mil|Location2.Y=17791.935mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C22-2(42.9mm,8.1mm) on L1 And Text "C22" (41.567mm,7.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19144.316mil|Location2.X=19149.503mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19144.316mil|Location2.X=19149.503mil|Location1.Y=17773.745mil|Location2.Y=17778.932mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C22-2(42.9mm,8.1mm) on L1 And Track (42.1mm,7.2mm)(42.1mm,9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.112mil|Location2.X=19137.737mil|Location1.Y=17890.009mil|Location2.Y=17893.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.112mil|Location2.X=19137.737mil|Location1.Y=17890.009mil|Location2.Y=17893.633mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C23-1(41.3mm,10.1mm) on L1 And Text "C23" (41.467mm,9.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19135.458mil|Location2.X=19140.645mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19135.458mil|Location2.X=19140.645mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C23-1(41.3mm,10.1mm) on L1 And Track (42.1mm,9.2mm)(42.1mm,11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19161.662mil|Location2.X=19165.287mil|Location1.Y=17867.05mil|Location2.Y=17870.675mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19161.662mil|Location2.X=19165.287mil|Location1.Y=17867.05mil|Location2.Y=17870.675mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C23-2(42.9mm,10.1mm) on L1 And Text "C23" (41.467mm,9.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19144.316mil|Location2.X=19149.503mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19144.316mil|Location2.X=19149.503mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C23-2(42.9mm,10.1mm) on L1 And Track (42.1mm,9.2mm)(42.1mm,11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19282.111mil|Location2.X=19287.298mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19282.111mil|Location2.X=19287.298mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C24-1(46.4mm,10.1mm) on L1 And Track (45.6mm,9.2mm)(45.6mm,11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19273.253mil|Location2.X=19278.44mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19273.253mil|Location2.X=19278.44mil|Location1.Y=17852.485mil|Location2.Y=17857.672mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C24-2(44.8mm,10.1mm) on L1 And Track (45.6mm,9.2mm)(45.6mm,11mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19089.198mil|Location2.X=19094.385mil|Location1.Y=18435.162mil|Location2.Y=18440.35mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19089.198mil|Location2.X=19094.385mil|Location1.Y=18435.162mil|Location2.Y=18440.35mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C25-1(41.5mm,24.9mm) on L1 And Track (40.7mm,24mm)(40.7mm,25.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19080.339mil|Location2.X=19085.526mil|Location1.Y=18435.162mil|Location2.Y=18440.35mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19080.339mil|Location2.X=19085.526mil|Location1.Y=18435.162mil|Location2.Y=18440.35mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C25-2(39.9mm,24.9mm) on L1 And Track (40.7mm,24mm)(40.7mm,25.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18312.587mil|Location2.X=18316.212mil|Location1.Y=19240.411mil|Location2.Y=19244.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18312.587mil|Location2.X=18316.212mil|Location1.Y=19240.411mil|Location2.Y=19244.036mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C26-1(21.3mm,44mm) on L1 And Text "C26" (21.65mm,44.167mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18293.43mil|Location2.X=18298.617mil|Location1.Y=19241.757mil|Location2.Y=19246.944mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18293.43mil|Location2.X=18298.617mil|Location1.Y=19241.757mil|Location2.Y=19246.944mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C26-1(21.3mm,44mm) on L1 And Track (20.4mm,44.8mm)(22.2mm,44.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18335.546mil|Location2.X=18339.17mil|Location1.Y=19267.962mil|Location2.Y=19271.586mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18335.546mil|Location2.X=18339.17mil|Location1.Y=19267.962mil|Location2.Y=19271.586mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C26-2(21.3mm,45.6mm) on L1 And Text "C26" (21.65mm,44.167mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18348.548mil|Location2.X=18353.735mil|Location1.Y=19250.615mil|Location2.Y=19255.802mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18348.548mil|Location2.X=18353.735mil|Location1.Y=19250.615mil|Location2.Y=19255.802mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C26-2(21.3mm,45.6mm) on L1 And Track (20.4mm,44.8mm)(22.2mm,44.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19238.312mil|Location2.X=19243.499mil|Location1.Y=18489.788mil|Location2.Y=18494.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19238.312mil|Location2.X=19243.499mil|Location1.Y=18489.788mil|Location2.Y=18494.975mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C27-1(45.3mm,24.9mm) on L1 And Track (44.4mm,25.7mm)(46.2mm,25.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19293.43mil|Location2.X=19298.617mil|Location1.Y=18498.647mil|Location2.Y=18503.834mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19293.43mil|Location2.X=19298.617mil|Location1.Y=18498.647mil|Location2.Y=18503.834mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C27-2(45.3mm,26.5mm) on L1 And Track (44.4mm,25.7mm)(46.2mm,25.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19897.892mil|Location2.X=19901.516mil|Location1.Y=18397.883mil|Location2.Y=18401.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19897.892mil|Location2.X=19901.516mil|Location1.Y=18397.883mil|Location2.Y=18401.507mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C28-1(60.7mm,22.9mm) on L1 And Text "C28" (60.867mm,22.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19899.237mil|Location2.X=19904.424mil|Location1.Y=18356.422mil|Location2.Y=18361.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19899.237mil|Location2.X=19904.424mil|Location1.Y=18356.422mil|Location2.Y=18361.609mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C28-1(60.7mm,22.9mm) on L1 And Track (61.5mm,22mm)(61.5mm,23.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19925.442mil|Location2.X=19929.067mil|Location1.Y=18374.924mil|Location2.Y=18378.549mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19925.442mil|Location2.X=19929.067mil|Location1.Y=18374.924mil|Location2.Y=18378.549mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C28-2(62.3mm,22.9mm) on L1 And Text "C28" (60.867mm,22.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19908.095mil|Location2.X=19913.282mil|Location1.Y=18356.422mil|Location2.Y=18361.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19908.095mil|Location2.X=19913.282mil|Location1.Y=18356.422mil|Location2.Y=18361.609mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C28-2(62.3mm,22.9mm) on L1 And Track (61.5mm,22mm)(61.5mm,23.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18811.269mil|Location2.X=18814.893mil|Location1.Y=17670.2mil|Location2.Y=17673.825mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18811.269mil|Location2.X=18814.893mil|Location1.Y=17670.2mil|Location2.Y=17673.825mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C29-1(34mm,5.1mm) on L1 And Text "C29" (32.567mm,4.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18793.922mil|Location2.X=18799.109mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18793.922mil|Location2.X=18799.109mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C29-1(34mm,5.1mm) on L1 And Track (33.2mm,4.2mm)(33.2mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18783.718mil|Location2.X=18787.343mil|Location1.Y=17693.159mil|Location2.Y=17696.783mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18783.718mil|Location2.X=18787.343mil|Location1.Y=17693.159mil|Location2.Y=17696.783mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C29-2(32.4mm,5.1mm) on L1 And Text "C29" (32.567mm,4.75mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18785.064mil|Location2.X=18790.251mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18785.064mil|Location2.X=18790.251mil|Location1.Y=17655.635mil|Location2.Y=17660.822mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C29-2(32.4mm,5.1mm) on L1 And Track (33.2mm,4.2mm)(33.2mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18080.962mil|Location2.X=18084.587mil|Location1.Y=18343.424mil|Location2.Y=18347.049mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18080.962mil|Location2.X=18084.587mil|Location1.Y=18343.424mil|Location2.Y=18347.049mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C30-1(15.5mm,22.5mm) on L1 And Text "C30" (15.85mm,21.067mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18120.202mil|Location2.X=18125.389mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18120.202mil|Location2.X=18125.389mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C30-1(15.5mm,22.5mm) on L1 And Track (14.6mm,21.7mm)(16.4mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18084.24mil|Location2.X=18087.865mil|Location1.Y=18330.963mil|Location2.Y=18334.587mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18084.24mil|Location2.X=18087.865mil|Location1.Y=18330.963mil|Location2.Y=18334.587mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C30-2(15.5mm,20.9mm) on L1 And Text "C30" (15.85mm,21.067mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18065.084mil|Location2.X=18070.271mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18065.084mil|Location2.X=18070.271mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C30-2(15.5mm,20.9mm) on L1 And Track (14.6mm,21.7mm)(16.4mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18470.067mil|Location2.X=18473.692mil|Location1.Y=18395.919mil|Location2.Y=18399.543mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18470.067mil|Location2.X=18473.692mil|Location1.Y=18395.919mil|Location2.Y=18399.543mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C3-1(25.202mm,23.311mm) on L1 And Text "C3" (25.65mm,22.717mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18501.691mil|Location2.X=18506.878mil|Location1.Y=18372.619mil|Location2.Y=18377.806mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18501.691mil|Location2.X=18506.878mil|Location1.Y=18372.619mil|Location2.Y=18377.806mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C3-1(25.202mm,23.311mm) on L1 And Track (26.002mm,22.411mm)(26.002mm,24.211mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18233.842mil|Location2.X=18237.467mil|Location1.Y=18331.613mil|Location2.Y=18335.237mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18233.842mil|Location2.X=18237.467mil|Location1.Y=18331.613mil|Location2.Y=18335.237mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C31-1(19.4mm,20.9mm) on L1 And Text "C31" (19.75mm,21.184mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18218.627mil|Location2.X=18223.814mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18218.627mil|Location2.X=18223.814mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C31-1(19.4mm,20.9mm) on L1 And Track (18.5mm,21.7mm)(20.3mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18237.784mil|Location2.X=18241.408mil|Location1.Y=18344.738mil|Location2.Y=18348.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18237.784mil|Location2.X=18241.408mil|Location1.Y=18344.738mil|Location2.Y=18348.362mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C31-2(19.4mm,22.5mm) on L1 And Text "C31" (19.75mm,21.184mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18273.745mil|Location2.X=18278.932mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18273.745mil|Location2.X=18278.932mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C31-2(19.4mm,22.5mm) on L1 And Track (18.5mm,21.7mm)(20.3mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18510.549mil|Location2.X=18515.736mil|Location1.Y=18372.619mil|Location2.Y=18377.806mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18510.549mil|Location2.X=18515.736mil|Location1.Y=18372.619mil|Location2.Y=18377.806mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C3-2(26.802mm,23.311mm) on L1 And Track (26.002mm,22.411mm)(26.002mm,24.211mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19895.264mil|Location2.X=19898.889mil|Location1.Y=18488.443mil|Location2.Y=18492.067mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19895.264mil|Location2.X=19898.889mil|Location1.Y=18488.443mil|Location2.Y=18492.067mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C32-1(61.6mm,24.9mm) on L1 And Text "C32" (61.85mm,25.067mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19880.044mil|Location2.X=19885.231mil|Location1.Y=18489.788mil|Location2.Y=18494.975mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19880.044mil|Location2.X=19885.231mil|Location1.Y=18489.788mil|Location2.Y=18494.975mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C32-1(61.6mm,24.9mm) on L1 And Track (60.7mm,25.7mm)(62.5mm,25.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19891.986mil|Location2.X=19895.611mil|Location1.Y=18500.904mil|Location2.Y=18504.529mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19891.986mil|Location2.X=19895.611mil|Location1.Y=18500.904mil|Location2.Y=18504.529mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C32-2(61.6mm,26.5mm) on L1 And Text "C32" (61.85mm,25.067mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19935.162mil|Location2.X=19940.349mil|Location1.Y=18498.647mil|Location2.Y=18503.834mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19935.162mil|Location2.X=19940.349mil|Location1.Y=18498.647mil|Location2.Y=18503.834mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C32-2(61.6mm,26.5mm) on L1 And Track (60.7mm,25.7mm)(62.5mm,25.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18749.595mil|Location2.X=18753.219mil|Location1.Y=17787.655mil|Location2.Y=17791.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18749.595mil|Location2.X=18753.219mil|Location1.Y=17787.655mil|Location2.Y=17791.28mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C33-1(32.4mm,7.1mm) on L1 And Text "C33" (32.75mm,7.267mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18730.438mil|Location2.X=18735.625mil|Location1.Y=17789.001mil|Location2.Y=17794.188mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18730.438mil|Location2.X=18735.625mil|Location1.Y=17789.001mil|Location2.Y=17794.188mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C33-1(32.4mm,7.1mm) on L1 And Track (31.5mm,7.9mm)(33.3mm,7.9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18746.317mil|Location2.X=18749.941mil|Location1.Y=17800.117mil|Location2.Y=17803.741mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18746.317mil|Location2.X=18749.941mil|Location1.Y=17800.117mil|Location2.Y=17803.741mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C33-2(32.4mm,8.7mm) on L1 And Text "C33" (32.75mm,7.267mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18785.556mil|Location2.X=18790.743mil|Location1.Y=17797.859mil|Location2.Y=17803.046mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18785.556mil|Location2.X=18790.743mil|Location1.Y=17797.859mil|Location2.Y=17803.046mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C33-2(32.4mm,8.7mm) on L1 And Track (31.5mm,7.9mm)(33.3mm,7.9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18300.117mil|Location2.X=18303.742mil|Location1.Y=19365.728mil|Location2.Y=19369.352mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18300.117mil|Location2.X=18303.742mil|Location1.Y=19365.728mil|Location2.Y=19369.352mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C34-1(21.4mm,47.5mm) on L1 And Text "C34" (19.967mm,47.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18297.859mil|Location2.X=18303.046mil|Location1.Y=19324.926mil|Location2.Y=19330.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18297.859mil|Location2.X=18303.046mil|Location1.Y=19324.926mil|Location2.Y=19330.113mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C34-1(21.4mm,47.5mm) on L1 And Track (20.6mm,46.6mm)(20.6mm,48.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18287.656mil|Location2.X=18291.28mil|Location1.Y=19362.45mil|Location2.Y=19366.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18287.656mil|Location2.X=18291.28mil|Location1.Y=19362.45mil|Location2.Y=19366.074mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C34-2(19.8mm,47.5mm) on L1 And Text "C34" (19.967mm,47.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18289.001mil|Location2.X=18294.188mil|Location1.Y=19324.926mil|Location2.Y=19330.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18289.001mil|Location2.X=18294.188mil|Location1.Y=19324.926mil|Location2.Y=19330.113mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C34-2(19.8mm,47.5mm) on L1 And Track (20.6mm,46.6mm)(20.6mm,48.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18509.333mil|Location2.X=18514.52mil|Location1.Y=18446.975mil|Location2.Y=18452.162mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18509.333mil|Location2.X=18514.52mil|Location1.Y=18446.975mil|Location2.Y=18452.162mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C4-1(26.771mm,25.2mm) on L1 And Track (25.971mm,24.3mm)(25.971mm,26.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18466.13mil|Location2.X=18469.755mil|Location1.Y=18470.722mil|Location2.Y=18474.347mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18466.13mil|Location2.X=18469.755mil|Location1.Y=18470.722mil|Location2.Y=18474.347mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C4-2(25.171mm,25.2mm) on L1 And Text "C4" (25.55mm,24.617mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18500.475mil|Location2.X=18505.662mil|Location1.Y=18446.975mil|Location2.Y=18452.162mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18500.475mil|Location2.X=18505.662mil|Location1.Y=18446.975mil|Location2.Y=18452.162mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C4-2(25.171mm,25.2mm) on L1 And Track (25.971mm,24.3mm)(25.971mm,26.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18450.911mil|Location2.X=18456.097mil|Location1.Y=18761.442mil|Location2.Y=18766.629mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18450.911mil|Location2.X=18456.097mil|Location1.Y=18761.442mil|Location2.Y=18766.629mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C5-1(25.3mm,31.8mm) on L1 And Track (24.4mm,32.6mm)(26.2mm,32.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18474.659mil|Location2.X=18478.284mil|Location1.Y=18807.332mil|Location2.Y=18810.956mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18474.659mil|Location2.X=18478.284mil|Location1.Y=18807.332mil|Location2.Y=18810.956mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C5-2(25.3mm,33.4mm) on L1 And Text "C5" (24.717mm,33.05mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18506.029mil|Location2.X=18511.215mil|Location1.Y=18770.3mil|Location2.Y=18775.487mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18506.029mil|Location2.X=18511.215mil|Location1.Y=18770.3mil|Location2.Y=18775.487mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C5-2(25.3mm,33.4mm) on L1 And Track (24.4mm,32.6mm)(26.2mm,32.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18368.725mil|Location2.X=18373.912mil|Location1.Y=18446.974mil|Location2.Y=18452.161mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18368.725mil|Location2.X=18373.912mil|Location1.Y=18446.974mil|Location2.Y=18452.161mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C6-1(23.2mm,25.2mm) on L1 And Track (22.4mm,24.3mm)(22.4mm,26.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18324.398mil|Location2.X=18328.022mil|Location1.Y=18470.722mil|Location2.Y=18474.347mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18324.398mil|Location2.X=18328.022mil|Location1.Y=18470.722mil|Location2.Y=18474.347mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C6-2(21.6mm,25.2mm) on L1 And Text "C6" (21.95mm,24.617mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18359.867mil|Location2.X=18365.054mil|Location1.Y=18446.974mil|Location2.Y=18452.161mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18359.867mil|Location2.X=18365.054mil|Location1.Y=18446.974mil|Location2.Y=18452.161mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C6-2(21.6mm,25.2mm) on L1 And Track (22.4mm,24.3mm)(22.4mm,26.1mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18161.667mil|Location2.X=18165.291mil|Location1.Y=18331.613mil|Location2.Y=18335.237mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18161.667mil|Location2.X=18165.291mil|Location1.Y=18331.613mil|Location2.Y=18335.237mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C7-1(17.5mm,20.9mm) on L1 And Text "C7" (17.85mm,21.117mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18143.824mil|Location2.X=18149.011mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18143.824mil|Location2.X=18149.011mil|Location1.Y=18332.308mil|Location2.Y=18337.495mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C7-1(17.5mm,20.9mm) on L1 And Track (16.6mm,21.7mm)(18.4mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18158.389mil|Location2.X=18162.014mil|Location1.Y=18343.424mil|Location2.Y=18347.049mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18158.389mil|Location2.X=18162.014mil|Location1.Y=18343.424mil|Location2.Y=18347.049mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C7-2(17.5mm,22.5mm) on L1 And Text "C7" (17.85mm,21.117mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18198.942mil|Location2.X=18204.129mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18198.942mil|Location2.X=18204.129mil|Location1.Y=18341.166mil|Location2.Y=18346.353mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C7-2(17.5mm,22.5mm) on L1 And Track (16.6mm,21.7mm)(18.4mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17573.45mil|Location2.X=17578.637mil|Location1.Y=19183.194mil|Location2.Y=19188.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17573.45mil|Location2.X=17578.637mil|Location1.Y=19183.194mil|Location2.Y=19188.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C8-1(3mm,43.9mm) on L1 And Track (2.2mm,43mm)(2.2mm,44.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17564.591mil|Location2.X=17569.779mil|Location1.Y=19183.194mil|Location2.Y=19188.381mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17564.591mil|Location2.X=17569.779mil|Location1.Y=19183.194mil|Location2.Y=19188.381mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C8-2(1.4mm,43.9mm) on L1 And Track (2.2mm,43mm)(2.2mm,44.8mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18572.958mil|Location2.X=18578.145mil|Location1.Y=18765.379mil|Location2.Y=18770.566mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18572.958mil|Location2.X=18578.145mil|Location1.Y=18765.379mil|Location2.Y=18770.566mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C9-1(28.4mm,31.9mm) on L1 And Track (27.5mm,32.7mm)(29.3mm,32.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18596.706mil|Location2.X=18600.331mil|Location1.Y=18811.269mil|Location2.Y=18814.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18596.706mil|Location2.X=18600.331mil|Location1.Y=18811.269mil|Location2.Y=18814.893mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad C9-2(28.4mm,33.5mm) on L1 And Text "C9" (27.817mm,33.15mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18628.076mil|Location2.X=18633.263mil|Location1.Y=18774.237mil|Location2.Y=18779.424mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18628.076mil|Location2.X=18633.263mil|Location1.Y=18774.237mil|Location2.Y=18779.424mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.075mm &lt; 0.1mm) Between Pad C9-2(28.4mm,33.5mm) on L1 And Track (27.5mm,32.7mm)(29.3mm,32.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.075mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17769.601mil|Location2.X=17773.225mil|Location1.Y=18597.558mil|Location2.Y=18601.182mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17769.601mil|Location2.X=17773.225mil|Location1.Y=18597.558mil|Location2.Y=18601.182mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-1(7.5mm,28.51mm) on L1 And Track (6.85mm,28.305mm)(7.35mm,28.305mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18597.558mil|Location2.Y=18601.182mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18597.558mil|Location2.Y=18601.182mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-1(7.5mm,28.51mm) on L1 And Track (7.65mm,28.305mm)(8.15mm,28.305mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17769.601mil|Location2.X=17773.225mil|Location1.Y=18530.629mil|Location2.Y=18534.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17769.601mil|Location2.X=17773.225mil|Location1.Y=18530.629mil|Location2.Y=18534.253mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-2(7.5mm,26.4mm) on L1 And Track (6.85mm,26.605mm)(7.35mm,26.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17772.558mil|Location2.X=17776.182mil|Location1.Y=18514.881mil|Location2.Y=18518.505mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17772.558mil|Location2.X=17776.182mil|Location1.Y=18514.881mil|Location2.Y=18518.505mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-2(7.5mm,26.4mm) on L1 And Track (7.35mm,26.205mm)(7.35mm,26.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18514.881mil|Location2.Y=18518.505mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18514.881mil|Location2.Y=18518.505mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-2(7.5mm,26.4mm) on L1 And Track (7.65mm,26.205mm)(7.65mm,26.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18530.629mil|Location2.Y=18534.253mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17784.369mil|Location2.X=17787.993mil|Location1.Y=18530.629mil|Location2.Y=18534.253mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D5-2(7.5mm,26.4mm) on L1 And Track (7.65mm,26.605mm)(8.15mm,26.605mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19791.613mil|Location2.X=19795.237mil|Location1.Y=18371.963mil|Location2.Y=18375.588mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19791.613mil|Location2.X=19795.237mil|Location1.Y=18371.963mil|Location2.Y=18375.588mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-1(58.839mm,22.8mm) on L1 And Track (58.634mm,22.15mm)(58.634mm,22.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19791.613mil|Location2.X=19795.237mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19791.613mil|Location2.X=19795.237mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-1(58.839mm,22.8mm) on L1 And Track (58.634mm,22.95mm)(58.634mm,23.45mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19708.936mil|Location2.X=19712.56mil|Location1.Y=18374.92mil|Location2.Y=18378.545mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19708.936mil|Location2.X=19712.56mil|Location1.Y=18374.92mil|Location2.Y=18378.545mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-2(56.729mm,22.8mm) on L1 And Track (56.534mm,22.65mm)(56.934mm,22.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19708.936mil|Location2.X=19712.56mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19708.936mil|Location2.X=19712.56mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-2(56.729mm,22.8mm) on L1 And Track (56.534mm,22.95mm)(56.934mm,22.95mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19724.684mil|Location2.X=19728.308mil|Location1.Y=18371.963mil|Location2.Y=18375.588mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19724.684mil|Location2.X=19728.308mil|Location1.Y=18371.963mil|Location2.Y=18375.588mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-2(56.729mm,22.8mm) on L1 And Track (56.934mm,22.15mm)(56.934mm,22.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19724.684mil|Location2.X=19728.308mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19724.684mil|Location2.X=19728.308mil|Location1.Y=18386.731mil|Location2.Y=18390.356mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad D6-2(56.729mm,22.8mm) on L1 And Track (56.934mm,22.95mm)(56.934mm,23.45mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20103.266mil|Location2.X=20106.89mil|Location1.Y=17571.766mil|Location2.Y=17575.391mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20103.266mil|Location2.X=20106.89mil|Location1.Y=17571.766mil|Location2.Y=17575.391mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad FID3-1(67mm,1.9mm) on L1 And Text "FID3" (65.775mm,1.55mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20106.006mil|Location2.X=20109.631mil|Location1.Y=19536.333mil|Location2.Y=19539.958mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20106.006mil|Location2.X=20109.631mil|Location1.Y=19536.333mil|Location2.Y=19539.958mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad FID4-1(67mm,51.7mm) on L1 And Text "FID4" (65.775mm,51.45mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17612.454mil|Location2.X=17616.079mil|Location1.Y=17693.813mil|Location2.Y=17697.438mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17612.454mil|Location2.X=17616.079mil|Location1.Y=17693.813mil|Location2.Y=17697.438mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad L1-1(2.1mm,5.8mm) on L1 And Text "J8" (2.817mm,4.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20114.427mil|Location2.X=20118.052mil|Location1.Y=19406.421mil|Location2.Y=19410.045mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20114.427mil|Location2.X=20118.052mil|Location1.Y=19406.421mil|Location2.Y=19410.045mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R1-1(67.175mm,49.1mm) on L1 And Text "R1" (66.833mm,48.85mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20104.454mil|Location2.X=20109.641mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20104.454mil|Location2.X=20109.641mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.065mm &lt; 0.1mm) Between Pad R1-1(67.175mm,49.1mm) on L1 And Track (64.855mm,48.26mm)(67.545mm,48.26mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.065mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20141.659mil|Location2.X=20146.845mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20141.659mil|Location2.X=20146.845mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.065mm &lt; 0.1mm) Between Pad R1-1(67.175mm,49.1mm) on L1 And Track (67.545mm,40.34mm)(67.545mm,48.26mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.065mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20036.337mil|Location2.X=20039.962mil|Location1.Y=19433.975mil|Location2.Y=19437.6mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20036.337mil|Location2.X=20039.962mil|Location1.Y=19433.975mil|Location2.Y=19437.6mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R1-2(65.425mm,49.1mm) on L1 And Track (44.25mm,49.55mm)(64.97mm,49.55mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20035.753mil|Location2.X=20040.94mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20035.753mil|Location2.X=20040.94mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.065mm &lt; 0.1mm) Between Pad R1-2(65.425mm,49.1mm) on L1 And Track (64.855mm,40.34mm)(64.855mm,48.26mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.065mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20080.832mil|Location2.X=20086.019mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20080.832mil|Location2.X=20086.019mil|Location1.Y=19387.623mil|Location2.Y=19392.81mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.065mm &lt; 0.1mm) Between Pad R1-2(65.425mm,49.1mm) on L1 And Track (64.855mm,48.26mm)(67.545mm,48.26mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.065mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20041.062mil|Location2.X=20044.686mil|Location1.Y=19433.975mil|Location2.Y=19437.6mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20041.062mil|Location2.X=20044.686mil|Location1.Y=19433.975mil|Location2.Y=19437.6mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R1-2(65.425mm,49.1mm) on L1 And Track (64.97mm,49.55mm)(64.97mm,52.05mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18587.523mil|Location2.X=18591.147mil|Location1.Y=17767.962mil|Location2.Y=17771.586mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18587.523mil|Location2.X=18591.147mil|Location1.Y=17767.962mil|Location2.Y=17771.586mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R21-1(28.55mm,7mm) on L1 And Text "R21" (27.584mm,6.65mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19052.081mil|Location2.X=19055.705mil|Location1.Y=17732.529mil|Location2.Y=17736.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19052.081mil|Location2.X=19055.705mil|Location1.Y=17732.529mil|Location2.Y=17736.153mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R22-1(39.6mm,6.7mm) on L1 And Text "R22" (39.85mm,5.167mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19069.021mil|Location2.X=19074.208mil|Location1.Y=17768.824mil|Location2.Y=17774.011mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19069.021mil|Location2.X=19074.208mil|Location1.Y=17768.824mil|Location2.Y=17774.011mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.05mm &lt; 0.1mm) Between Pad R22-1(39.6mm,6.7mm) on L1 And Track (40.4mm,7.2mm)(40.4mm,7.6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.05mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19069.021mil|Location2.X=19074.208mil|Location1.Y=17765.871mil|Location2.Y=17771.058mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19069.021mil|Location2.X=19074.208mil|Location1.Y=17765.871mil|Location2.Y=17771.058mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.05mm &lt; 0.1mm) Between Pad R22-1(39.6mm,6.7mm) on L1 And Track (40.4mm,7.2mm)(43.8mm,7.2mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.05mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19052.081mil|Location2.X=19055.705mil|Location1.Y=17686.612mil|Location2.Y=17690.236mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19052.081mil|Location2.X=19055.705mil|Location1.Y=17686.612mil|Location2.Y=17690.236mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.1mm) Between Pad R22-2(39.6mm,4.95mm) on L1 And Text "R22" (39.85mm,5.167mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18050.812mil|Location2.X=18055.999mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18050.812mil|Location2.X=18055.999mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.025mm &lt; 0.1mm) Between Pad R27-2(14.9mm,7.6mm) on L1 And Track (14.35mm,6.8mm)(14.35mm,7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.025mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18050.812mil|Location2.X=18055.999mil|Location1.Y=17805.241mil|Location2.Y=17810.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18050.812mil|Location2.X=18055.999mil|Location1.Y=17805.241mil|Location2.Y=17810.428mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.025mm &lt; 0.1mm) Between Pad R27-2(14.9mm,7.6mm) on L1 And Track (14.35mm,8.2mm)(14.35mm,8.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.025mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18091.166mil|Location2.X=18096.353mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18091.166mil|Location2.X=18096.353mil|Location1.Y=17757.997mil|Location2.Y=17763.184mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.025mm &lt; 0.1mm) Between Pad R28-1(15mm,7.6mm) on L1 And Track (15.55mm,6.8mm)(15.55mm,7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.025mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18091.166mil|Location2.X=18096.353mil|Location1.Y=17805.241mil|Location2.Y=17810.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18091.166mil|Location2.X=18096.353mil|Location1.Y=17805.241mil|Location2.Y=17810.428mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.025mm &lt; 0.1mm) Between Pad R28-1(15mm,7.6mm) on L1 And Track (15.55mm,8.2mm)(15.55mm,8.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.025mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17743.432mil|Location2.X=17748.619mil|Location1.Y=18536.275mil|Location2.Y=18541.462mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17743.432mil|Location2.X=17748.619mil|Location1.Y=18536.275mil|Location2.Y=18541.462mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.04mm &lt; 0.1mm) Between Pad Z1-2(6.1mm,26.442mm) on L1 And Track (6.7mm,26.155mm)(6.7mm,29.055mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.04mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3GILFC1PDXXXPW30OTAQDKICIMJKWQRA2HQJKVIC0JHIOFRRVWYP"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.1mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18504.217mil|Location2.X=18509.404mil|Location1.Y=17573.29mil|Location2.Y=17578.478mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18504.217mil|Location2.X=18509.404mil|Location1.Y=17573.29mil|Location2.Y=17578.478mil|Absolute=True">Silk To Silk Clearance Constraint: (0.063mm &lt; 0.1mm) Between Arc (25.96mm,2.54mm) on Top Overlay And Text "J1" (25.133mm,1.45mm) on Top Overlay Silk Text to Silk Clearance [0.063mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19265.343mil|Location2.X=19268.967mil|Location1.Y=17661.471mil|Location2.Y=17665.096mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19265.343mil|Location2.X=19268.967mil|Location1.Y=17661.471mil|Location2.Y=17665.096mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Arc (45.1mm,4.528mm) on Top Overlay And Text "FB3" (44.567mm,4.15mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17692.442mil|Location2.X=17699.213mil|Location1.Y=18873.934mil|Location2.Y=18881.162mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17692.442mil|Location2.X=17699.213mil|Location1.Y=18873.934mil|Location2.Y=18881.162mil|Absolute=True">Silk To Silk Clearance Constraint: (0.053mm &lt; 0.1mm) Between Arc (5.14mm,35.46mm) on Top Overlay And Text "JP2" (5.467mm,35.15mm) on Top Overlay Silk Text to Silk Clearance [0.053mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19981.878mil|Location2.X=19985.503mil|Location1.Y=19306.354mil|Location2.Y=19309.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19981.878mil|Location2.X=19985.503mil|Location1.Y=19306.354mil|Location2.Y=19309.979mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C11" (64.05mm,45.842mm) on Top Overlay And Track (62.8mm,46.4mm)(64.6mm,46.4mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17896.318mil|Location2.X=17901.505mil|Location1.Y=18145.797mil|Location2.Y=18150.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17896.318mil|Location2.X=17901.505mil|Location1.Y=18145.797mil|Location2.Y=18150.984mil|Absolute=True">Silk To Silk Clearance Constraint: (0.023mm &lt; 0.1mm) Between Text "C12" (8.625mm,16.85mm) on Top Overlay And Track (10.6mm,15.6mm)(10.6mm,19mm) on Top Overlay Silk Text to Silk Clearance [0.023mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17896.315mil|Location2.X=17901.502mil|Location1.Y=18163.761mil|Location2.Y=18168.948mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17896.315mil|Location2.X=17901.502mil|Location1.Y=18163.761mil|Location2.Y=18168.948mil|Absolute=True">Silk To Silk Clearance Constraint: (0.024mm &lt; 0.1mm) Between Text "C12" (8.625mm,16.85mm) on Top Overlay And Track (10.6mm,17.3mm)(12.4mm,17.3mm) on Top Overlay Silk Text to Silk Clearance [0.024mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17949.719mil|Location2.X=17953.343mil|Location1.Y=18026.495mil|Location2.Y=18030.119mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17949.719mil|Location2.X=17953.343mil|Location1.Y=18026.495mil|Location2.Y=18030.119mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C13" (11.85mm,12.925mm) on Top Overlay And Track (10.6mm,13.8mm)(12.4mm,13.8mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19149.529mil|Location2.X=19153.153mil|Location1.Y=17678.074mil|Location2.Y=17681.699mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19149.529mil|Location2.X=19153.153mil|Location1.Y=17678.074mil|Location2.Y=17681.699mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C14" (41.625mm,4.95mm) on Top Overlay And Track (42.3mm,4.3mm)(42.3mm,6.1mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18646.901mil|Location2.X=18650.525mil|Location1.Y=17674.137mil|Location2.Y=17677.762mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18646.901mil|Location2.X=18650.525mil|Location1.Y=17674.137mil|Location2.Y=17677.762mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C15" (28.625mm,4.85mm) on Top Overlay And Track (29.7mm,4.2mm)(29.7mm,6mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18927.747mil|Location2.X=18931.371mil|Location1.Y=17697.095mil|Location2.Y=17700.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18927.747mil|Location2.X=18931.371mil|Location1.Y=17697.095mil|Location2.Y=17700.72mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C16" (36.225mm,4.85mm) on Top Overlay And Track (36.8mm,4.2mm)(36.8mm,6mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17866.464mil|Location2.X=17871.651mil|Location1.Y=17693.041mil|Location2.Y=17698.228mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17866.464mil|Location2.X=17871.651mil|Location1.Y=17693.041mil|Location2.Y=17698.228mil|Absolute=True">Silk To Silk Clearance Constraint: (0.09mm &lt; 0.1mm) Between Text "C2" (8.417mm,5.35mm) on Top Overlay And Track (9.9mm,2.5mm)(9.9mm,6.6mm) on Top Overlay Silk Text to Silk Clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18461.539mil|Location2.X=18465.163mil|Location1.Y=19401.82mil|Location2.Y=19405.445mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18461.539mil|Location2.X=18465.163mil|Location1.Y=19401.82mil|Location2.Y=19405.445mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C21" (24.384mm,48.15mm) on Top Overlay And Track (25mm,47.5mm)(25mm,49.3mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19138.049mil|Location2.X=19141.674mil|Location1.Y=17811.269mil|Location2.Y=17814.893mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19138.049mil|Location2.X=19141.674mil|Location1.Y=17811.269mil|Location2.Y=17814.893mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C22" (41.567mm,7.75mm) on Top Overlay And Track (42.1mm,7.2mm)(42.1mm,9mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.112mil|Location2.X=19137.737mil|Location1.Y=17890.009mil|Location2.Y=17893.633mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19134.112mil|Location2.X=19137.737mil|Location1.Y=17890.009mil|Location2.Y=17893.633mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C23" (41.467mm,9.75mm) on Top Overlay And Track (42.1mm,9.2mm)(42.1mm,11mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18312.587mil|Location2.X=18316.212mil|Location1.Y=19240.411mil|Location2.Y=19244.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18312.587mil|Location2.X=18316.212mil|Location1.Y=19240.411mil|Location2.Y=19244.036mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C26" (21.65mm,44.167mm) on Top Overlay And Track (20.4mm,44.8mm)(22.2mm,44.8mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19189.885mil|Location2.X=19193.509mil|Location1.Y=18555.354mil|Location2.Y=18558.979mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19189.885mil|Location2.X=19193.509mil|Location1.Y=18555.354mil|Location2.Y=18558.979mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C27" (44.05mm,25.367mm) on Top Overlay And Track (39.841mm,27.419mm)(46.292mm,27.419mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19897.892mil|Location2.X=19901.516mil|Location1.Y=18397.883mil|Location2.Y=18401.507mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19897.892mil|Location2.X=19901.516mil|Location1.Y=18397.883mil|Location2.Y=18401.507mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C28" (60.867mm,22.65mm) on Top Overlay And Track (61.5mm,22mm)(61.5mm,23.8mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18783.718mil|Location2.X=18787.343mil|Location1.Y=17693.159mil|Location2.Y=17696.783mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18783.718mil|Location2.X=18787.343mil|Location1.Y=17693.159mil|Location2.Y=17696.783mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C29" (32.567mm,4.75mm) on Top Overlay And Track (33.2mm,4.2mm)(33.2mm,6mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18084.24mil|Location2.X=18087.865mil|Location1.Y=18330.963mil|Location2.Y=18334.587mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18084.24mil|Location2.X=18087.865mil|Location1.Y=18330.963mil|Location2.Y=18334.587mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C30" (15.85mm,21.067mm) on Top Overlay And Track (14.6mm,21.7mm)(16.4mm,21.7mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18237.784mil|Location2.X=18241.408mil|Location1.Y=18335.554mil|Location2.Y=18339.179mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18237.784mil|Location2.X=18241.408mil|Location1.Y=18335.554mil|Location2.Y=18339.179mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C31" (19.75mm,21.184mm) on Top Overlay And Track (18.5mm,21.7mm)(20.3mm,21.7mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19895.264mil|Location2.X=19898.889mil|Location1.Y=18488.443mil|Location2.Y=18492.067mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19895.264mil|Location2.X=19898.889mil|Location1.Y=18488.443mil|Location2.Y=18492.067mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C32" (61.85mm,25.067mm) on Top Overlay And Track (60.7mm,25.7mm)(62.5mm,25.7mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18749.595mil|Location2.X=18753.219mil|Location1.Y=17787.655mil|Location2.Y=17791.28mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18749.595mil|Location2.X=18753.219mil|Location1.Y=17787.655mil|Location2.Y=17791.28mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C33" (32.75mm,7.267mm) on Top Overlay And Track (31.5mm,7.9mm)(33.3mm,7.9mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18287.656mil|Location2.X=18291.28mil|Location1.Y=19362.45mil|Location2.Y=19366.074mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18287.656mil|Location2.X=18291.28mil|Location1.Y=19362.45mil|Location2.Y=19366.074mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C34" (19.967mm,47.15mm) on Top Overlay And Track (20.6mm,46.6mm)(20.6mm,48.4mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18162.981mil|Location2.X=18166.605mil|Location1.Y=18332.927mil|Location2.Y=18336.551mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18162.981mil|Location2.X=18166.605mil|Location1.Y=18332.927mil|Location2.Y=18336.551mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C7" (17.85mm,21.117mm) on Top Overlay And Track (16.6mm,21.7mm)(18.4mm,21.7mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19460.757mil|Location2.X=19465.944mil|Location1.Y=17635.489mil|Location2.Y=17640.676mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19460.757mil|Location2.X=19465.944mil|Location1.Y=17635.489mil|Location2.Y=17640.676mil|Absolute=True">Silk To Silk Clearance Constraint: (0.07mm &lt; 0.1mm) Between Text "J2" (50.017mm,4.05mm) on Top Overlay And Track (49.33mm,3.79mm)(64.97mm,3.79mm) on Top Overlay Silk Text to Silk Clearance [0.07mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20000.909mil|Location2.X=20004.533mil|Location1.Y=19536.342mil|Location2.Y=19539.966mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20000.909mil|Location2.X=20004.533mil|Location1.Y=19536.342mil|Location2.Y=19539.966mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "J3" (63.717mm,52.15mm) on Top Overlay And Track (44.25mm,52.05mm)(64.97mm,52.05mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20038.176mil|Location2.X=20045.13mil|Location1.Y=19533.723mil|Location2.Y=19540.748mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20038.176mil|Location2.X=20045.13mil|Location1.Y=19533.723mil|Location2.Y=19540.748mil|Absolute=True">Silk To Silk Clearance Constraint: (0.024mm &lt; 0.1mm) Between Text "J3" (63.717mm,52.15mm) on Top Overlay And Track (64.97mm,49.55mm)(64.97mm,52.05mm) on Top Overlay Silk Text to Silk Clearance [0.024mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19146.578mil|Location2.X=19150.203mil|Location1.Y=19540.279mil|Location2.Y=19543.903mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19146.578mil|Location2.X=19150.203mil|Location1.Y=19540.279mil|Location2.Y=19543.903mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "J4" (42.017mm,52.25mm) on Top Overlay And Track (17.272mm,52.07mm)(43.18mm,52.07mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19180.708mil|Location2.X=19187.858mil|Location1.Y=19535.103mil|Location2.Y=19541.976mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19180.708mil|Location2.X=19187.858mil|Location1.Y=19535.103mil|Location2.Y=19541.976mil|Absolute=True">Silk To Silk Clearance Constraint: (0.01mm &lt; 0.1mm) Between Text "J4" (42.017mm,52.25mm) on Top Overlay And Track (43.18mm,49.53mm)(43.18mm,52.07mm) on Top Overlay Silk Text to Silk Clearance [0.01mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20151.17mil|Location2.X=20154.794mil|Location1.Y=19351.948mil|Location2.Y=19355.573mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20151.17mil|Location2.X=20154.794mil|Location1.Y=19351.948mil|Location2.Y=19355.573mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "JP1" (67.65mm,47.816mm) on Top Overlay And Track (67.545mm,40.34mm)(67.545mm,48.26mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18028.459mil|Location2.X=18032.084mil|Location1.Y=19250.913mil|Location2.Y=19254.538mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18028.459mil|Location2.X=18032.084mil|Location1.Y=19250.913mil|Location2.Y=19254.538mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "JP3" (13.85mm,44.667mm) on Top Overlay And Track (13.995mm,36.59mm)(13.995mm,46.75mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18583.26mil|Location2.X=18590.482mil|Location1.Y=17736.833mil|Location2.Y=17743.608mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18583.26mil|Location2.X=18590.482mil|Location1.Y=17736.833mil|Location2.Y=17743.608mil|Absolute=True">Silk To Silk Clearance Constraint: (0.09mm &lt; 0.1mm) Between Text "R21" (27.584mm,6.65mm) on Top Overlay And Track (27.9mm,6.2mm)(27.9mm,6.4mm) on Top Overlay Silk Text to Silk Clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18580.832mil|Location2.X=18586.019mil|Location1.Y=17777.719mil|Location2.Y=17782.906mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18580.832mil|Location2.X=18586.019mil|Location1.Y=17777.719mil|Location2.Y=17782.906mil|Absolute=True">Silk To Silk Clearance Constraint: (0.048mm &lt; 0.1mm) Between Text "R21" (27.584mm,6.65mm) on Top Overlay And Track (27.9mm,7.6mm)(27.9mm,7.8mm) on Top Overlay Silk Text to Silk Clearance [0.048mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19029.122mil|Location2.X=19032.747mil|Location1.Y=17704.979mil|Location2.Y=17708.603mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19029.122mil|Location2.X=19032.747mil|Location1.Y=17704.979mil|Location2.Y=17708.603mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "R22" (39.85mm,5.167mm) on Top Overlay And Track (38.7mm,5.825mm)(40.5mm,5.825mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18327.563mil|Location2.X=18332.75mil|Location1.Y=18364.053mil|Location2.Y=18369.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18327.563mil|Location2.X=18332.75mil|Location1.Y=18364.053mil|Location2.Y=18369.24mil|Absolute=True">Silk To Silk Clearance Constraint: (0.034mm &lt; 0.1mm) Between Text "R26" (21.467mm,21.55mm) on Top Overlay And Track (20.686mm,22.486mm)(24.086mm,22.486mm) on Top Overlay Silk Text to Silk Clearance [0.034mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18363.734mil|Location2.X=18368.922mil|Location1.Y=18364.053mil|Location2.Y=18369.24mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18363.734mil|Location2.X=18368.922mil|Location1.Y=18364.053mil|Location2.Y=18369.24mil|Absolute=True">Silk To Silk Clearance Constraint: (0.034mm &lt; 0.1mm) Between Text "R26" (21.467mm,21.55mm) on Top Overlay And Track (22.386mm,22.486mm)(22.386mm,24.086mm) on Top Overlay Silk Text to Silk Clearance [0.034mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17987.007mil|Location2.X=17992.194mil|Location1.Y=18265.908mil|Location2.Y=18271.095mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17987.007mil|Location2.X=17992.194mil|Location1.Y=18265.908mil|Location2.Y=18271.095mil|Absolute=True">Silk To Silk Clearance Constraint: (0.048mm &lt; 0.1mm) Between Text "R4" (12.817mm,19.05mm) on Top Overlay And Track (10.55mm,20mm)(13.95mm,20mm) on Top Overlay Silk Text to Silk Clearance [0.048mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18030.3mil|Location2.X=18037.994mil|Location1.Y=18264.386mil|Location2.Y=18271.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\Altium\Arduino uno board\Arduino_uno\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18030.3mil|Location2.X=18037.994mil|Location1.Y=18264.386mil|Location2.Y=18271.042mil|Absolute=True">Silk To Silk Clearance Constraint: (0.062mm &lt; 0.1mm) Between Text "R4" (12.817mm,19.05mm) on Top Overlay And Track (13.95mm,20mm)(13.95mm,20.2mm) on Top Overlay Silk Text to Silk Clearance [0.062mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
